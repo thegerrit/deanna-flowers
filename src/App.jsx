@@ -4,8 +4,9 @@ import { ShoppingBag, XCircle, AlertCircle, RefreshCw } from 'lucide-react';
 import './index.css';
 
 // Fallback logic for local vs remote CSVs
-const INVENTORY_CSV = '/inventory.csv'; 
-const SETTINGS_CSV = '/settings.csv';
+// Google Drive Direct Download URLs
+const INVENTORY_CSV = 'https://drive.google.com/uc?export=download&id=12MKbAv80yhZnKucSuGVMP6SEiUDLE6fY'; 
+const SETTINGS_CSV = 'https://drive.google.com/uc?export=download&id=1xMQHjjmbKRiGH5GBX5Xa6H2ualTQkyLH';
 
 function App() {
   const [flowers, setFlowers] = useState([]);
