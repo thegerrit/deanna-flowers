@@ -5,8 +5,8 @@ import './index.css';
 
 // Fallback logic for local vs remote CSVs
 // Google Drive Direct Download URLs
-const INVENTORY_CSV = 'https://drive.google.com/uc?export=download&id=12MKbAv80yhZnKucSuGVMP6SEiUDLE6fY'; 
-const SETTINGS_CSV = 'https://drive.google.com/uc?export=download&id=1xMQHjjmbKRiGH5GBX5Xa6H2ualTQkyLH';
+const INVENTORY_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTEKA1cWQHYFP_hMt6viNBesKDy4YfMQWa50S7p2C94KF0hRghfLd1pVt3bx4CEYYViQFiSp29rkzUQ/pub?output=csv';
+const SETTINGS_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA8by_lp16jZbxkuPPzyDncNGoCNaDWoxxjlYhO_AEm72eqAbsj_n3YLoBllWh--6RG7MAy33m5rCo/pub?output=csv';
 
 function App() {
   const [flowers, setFlowers] = useState([]);
@@ -16,7 +16,7 @@ function App() {
   });
   const [categories, setCategories] = useState(['All']);
   const [selectedCategory, setSelectedCategory] = useState('All');
-  
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -27,7 +27,7 @@ function App() {
         const settingsRes = await fetch(SETTINGS_CSV);
         if (!settingsRes.ok) throw new Error('Failed to load settings');
         const settingsText = await settingsRes.text();
-        
+
         Papa.parse(settingsText, {
           header: true,
           skipEmptyLines: true,
@@ -49,7 +49,7 @@ function App() {
         const inventoryRes = await fetch(INVENTORY_CSV);
         if (!inventoryRes.ok) throw new Error('Failed to load inventory');
         const inventoryText = await inventoryRes.text();
-        
+
         Papa.parse(inventoryText, {
           header: true,
           skipEmptyLines: true,
@@ -64,11 +64,11 @@ function App() {
             })).filter(f => f.name); // basic validation
 
             setFlowers(parsedFlowers);
-            
+
             // Extract unique categories
             const cats = new Set(parsedFlowers.map(f => f.category).filter(Boolean));
             setCategories(['All', ...Array.from(cats)]);
-            
+
             setLoading(false);
           }
         });
@@ -106,8 +106,8 @@ function App() {
     );
   }
 
-  const filteredFlowers = selectedCategory === 'All' 
-    ? flowers 
+  const filteredFlowers = selectedCategory === 'All'
+    ? flowers
     : flowers.filter(f => f.category === selectedCategory);
 
   return (
@@ -140,12 +140,12 @@ function App() {
               <article key={flower.id} className="product-card glass-panel">
                 <div className="product-image-container">
                   <div className="product-badges">
-                    {flower.soldOut && <span className="badge badge-sold-out"><XCircle size={12} style={{display: 'inline', marginRight:'0.2rem', verticalAlign:'sub'}} />Sold Out</span>}
+                    {flower.soldOut && <span className="badge badge-sold-out"><XCircle size={12} style={{ display: 'inline', marginRight: '0.2rem', verticalAlign: 'sub' }} />Sold Out</span>}
                     {flower.category && <span className="badge badge-category">{flower.category}</span>}
                   </div>
-                  <img 
-                    src={flower.photo || 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=800'} 
-                    alt={flower.name} 
+                  <img
+                    src={flower.photo || 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=800'}
+                    alt={flower.name}
                     className="product-image"
                     onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=800'; }}
                   />
@@ -163,7 +163,7 @@ function App() {
               </article>
             ))}
           </div>
-          
+
           {filteredFlowers.length === 0 && (
             <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--color-text-secondary)' }}>
               <h3>No flowers found in this category.</h3>
